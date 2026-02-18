@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12-Week Cardio + Strength Training Calendar</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d27;
+            --surface2: #222636;
+            --border: #2d3348;
+            --text: #e4e6f0;
+            --text-muted: #8b90a8;
+            --accent: #7c6ef0;
+            --accent2: #a78bfa;
+            --bike: #3b82f6;
+            --bike-bg: #172340;
+            --bike-border: #1e3a5f;
+            --run: #f59e0b;
+            --run-bg: #2a1f0a;
+            --run-border: #4a3510;
+            --strength: #ef4444;
+            --strength-bg: #2a1015;
+            --strength-border: #4a1a20;
+            --rest: #10b981;
+            --rest-bg: #0a2a1f;
+            --rest-border: #15402f;
+            --recovery-accent: #10b981;
+            --celebration-accent: #f59e0b;
+            --phase1: #7c6ef0;
+            --phase2: #3b82f6;
+            --phase3: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 24px;
+            line-height: 1.5;
+        }
+
+        .header {
+            text-align: center;
+            padding: 48px 24px 32px;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 120px; height: 3px;
+            background: linear-gradient(90deg, var(--bike), var(--accent), var(--run));
+            border-radius: 2px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--text) 0%, var(--accent2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-stats {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .header-stat {
+            text-align: center;
+        }
+
+        .header-stat .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .header-stat .value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--accent2);
+        }
+
+        .schedule-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        /* Zones Reference */
+        .zones-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .zones-toggle button {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--surface);
+            color: var(--accent2);
+            border: 1px solid var(--border);
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .zones-toggle button:hover {
+            background: var(--surface2);
+            border-color: var(--accent);
+        }
+
+        .zones-panel {
+            display: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 32px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .zones-panel.visible { display: block; }
+
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .zone-group h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent2);
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .zone-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            padding: 3px 0;
+            color: var(--text-muted);
+        }
+
+        .zone-row span:first-child { font-weight: 600; color: var(--text); }
+
+        /* Phase Banners */
+        .phase-banner {
+            text-align: center;
+            padding: 16px 24px;
+            margin: 40px 0 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .phase-banner.phase1 {
+            background: linear-gradient(135deg, rgba(124,110,240,0.15), rgba(124,110,240,0.05));
+            border: 1px solid rgba(124,110,240,0.3);
+            color: var(--phase1);
+        }
+
+        .phase-banner.phase2 {
+            background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05));
+            border: 1px solid rgba(59,130,246,0.3);
+            color: var(--phase2);
+        }
+
+        .phase-banner.phase3 {
+            background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.05));
+            border: 1px solid rgba(239,68,68,0.3);
+            color: var(--phase3);
+        }
+
+        .phase-subtitle {
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        /* Week Containers */
+        .week-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .week-header {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface2);
+        }
+
+        .week-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .week-meta {
+            text-align: right;
+        }
+
+        .week-dates {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .week-goal {
+            font-size: 0.75rem;
+            color: var(--accent2);
+            margin-top: 2px;
+            font-style: italic;
+        }
+
+        .week-header.recovery {
+            background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(16,185,129,0.04));
+            border-bottom-color: rgba(16,185,129,0.2);
+        }
+
+        .week-header.recovery .week-title { color: var(--recovery-accent); }
+
+        .week-header.celebration {
+            background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(245,158,11,0.04));
+            border-bottom-color: rgba(245,158,11,0.2);
+        }
+
+        .week-header.celebration .week-title { color: var(--celebration-accent); }
+
+        /* Days Grid */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .day-card {
+            background: var(--bg);
+            padding: 12px;
+            min-height: 170px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .day-card.bike { background: var(--bike-bg); }
+        .day-card.run { background: var(--run-bg); }
+        .day-card.strength { background: var(--strength-bg); }
+        .day-card.rest { background: var(--rest-bg); }
+
+        .day-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .day-name {
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .day-card.bike .day-name { color: var(--bike); }
+        .day-card.run .day-name { color: var(--run); }
+        .day-card.strength .day-name { color: var(--strength); }
+        .day-card.rest .day-name { color: var(--rest); }
+
+        .day-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        .workout-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .workout-detail {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .workout-detail .warmup { color: #6b7280; }
+        .workout-detail .main { color: var(--text); font-weight: 500; }
+        .workout-detail .video-link {
+            color: var(--strength);
+            font-size: 0.65rem;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        .workout-detail .video-link:hover { opacity: 1; }
+
+        .duration {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px solid var(--border);
+        }
+
+        .video-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .video-link {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--strength);
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            padding: 2px 7px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+
+        .video-link:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--strength);
+        }
+
+        .video-link-text {
+            display: inline-block;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            padding: 2px 7px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        .day-card.bike .duration { color: var(--bike); }
+        .day-card.run .duration { color: var(--run); }
+        .day-card.strength .duration { color: var(--strength); }
+
+        /* Results Footer */
+        .results-footer {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .results-footer h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent2);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .result-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .result-card .metric {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .result-card .value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .result-card .change {
+            font-size: 0.75rem;
+            color: var(--rest);
+            margin-top: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .days-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 12px; }
+            .days-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .header h1 { font-size: 1.4rem; }
+            .header-stats { gap: 16px; }
+        }
+
+        @media (max-width: 400px) {
+            .days-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* URL Editor */
+        .edit-links-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.04);
+            border: 1px dashed var(--border);
+            padding: 2px 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            margin-top: 6px;
+        }
+
+        .edit-links-btn:hover {
+            color: var(--accent2);
+            border-color: var(--accent);
+            background: rgba(124,110,240,0.08);
+        }
+
+        .edit-links-btn svg { width: 10px; height: 10px; }
+
+        /* Inline Link Editor (small popover on card) */
+        .link-editor-popover {
+            display: none;
+            position: absolute;
+            z-index: 100;
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px;
+            width: 320px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+
+        .link-editor-popover.visible { display: block; }
+
+        .link-editor-popover h4 {
+            font-size: 0.75rem;
+            color: var(--accent2);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .link-entry {
+            display: grid;
+            grid-template-columns: 100px 1fr 24px;
+            gap: 6px;
+            margin-bottom: 6px;
+            align-items: center;
+        }
+
+        .link-entry input {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 5px 8px;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .link-entry input:focus { border-color: var(--accent); }
+        .link-entry input::placeholder { color: #555; }
+
+        .link-remove-btn {
+            background: none;
+            border: none;
+            color: var(--strength);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0;
+            line-height: 1;
+            opacity: 0.6;
+        }
+
+        .link-remove-btn:hover { opacity: 1; }
+
+        .link-editor-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .link-editor-actions button {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-save {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent) !important;
+        }
+
+        .btn-save:hover { opacity: 0.85; }
+
+        .btn-add {
+            background: rgba(16,185,129,0.12);
+            color: var(--rest);
+            border-color: rgba(16,185,129,0.3) !important;
+        }
+
+        .btn-add:hover { background: rgba(16,185,129,0.2); }
+
+        .btn-cancel {
+            background: var(--surface2);
+            color: var(--text-muted);
+        }
+
+        .btn-cancel:hover { color: var(--text); }
+
+        /* Master URL Editor Panel */
+        .url-panel-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .url-panel-toggle button {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--surface);
+            color: var(--accent2);
+            border: 1px solid var(--border);
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .url-panel-toggle button:hover {
+            background: var(--surface2);
+            border-color: var(--accent);
+        }
+
+        .url-master-panel {
+            display: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 32px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .url-master-panel.visible { display: block; }
+
+        .url-master-panel h3 {
+            font-size: 0.9rem;
+            color: var(--accent2);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .url-master-panel .panel-hint {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .master-week-group {
+            margin-bottom: 16px;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .master-week-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .master-week-label .phase-tag {
+            font-size: 0.6rem;
+            font-weight: 500;
+            padding: 1px 6px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .phase-tag.p1 { background: rgba(124,110,240,0.15); color: var(--phase1); }
+        .phase-tag.p2 { background: rgba(59,130,246,0.15); color: var(--phase2); }
+        .phase-tag.p3 { background: rgba(239,68,68,0.15); color: var(--phase3); }
+
+        .master-day-row {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 10px;
+            align-items: start;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .master-day-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .master-day-info {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .master-day-info strong {
+            display: block;
+            color: var(--strength);
+            font-size: 0.75rem;
+            margin-bottom: 2px;
+        }
+
+        .master-links-list { display: flex; flex-direction: column; gap: 6px; }
+
+        .master-link-row {
+            display: grid;
+            grid-template-columns: 120px 1fr 24px;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .master-link-row input {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 5px 8px;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .master-link-row input:focus { border-color: var(--accent); }
+        .master-link-row input::placeholder { color: #555; }
+
+        .master-add-btn {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.6rem;
+            color: var(--rest);
+            background: none;
+            border: 1px dashed rgba(16,185,129,0.3);
+            padding: 3px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .master-add-btn:hover { background: rgba(16,185,129,0.08); }
+
+        .master-panel-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .master-panel-actions button {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 8px 24px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .saved-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--rest);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 200;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+
+        .saved-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Make day-card position relative for popover */
+        .day-card { position: relative; }
+
+        /* Print */
+        @media print {
+            @page { size: landscape; margin: 0.4in; }
+            body { background: white; color: #1a1a1a; padding: 0; }
+            .zones-toggle, .zones-panel, .url-panel-toggle, .url-master-panel, .edit-links-btn, .link-editor-popover, .saved-indicator { display: none !important; }
+            .week-container { page-break-inside: avoid; page-break-after: always; border: 1px solid #ccc; }
+            .day-card { border: 1px solid #ddd; }
+            .day-card.bike { background: #eef5ff; }
+            .day-card.run { background: #fff8ee; }
+            .day-card.strength { background: #fff0f0; }
+            .day-card.rest { background: #eefff8; }
+            .phase-banner { color: #333; border-color: #ccc; background: #f5f5f5; }
+            .week-header { background: #f0f0f0; }
+            .workout-detail .main, .workout-title, .day-name { color: #1a1a1a; }
+            .duration, .day-date, .workout-detail { color: #555; }
+            .video-link { color: #c0392b; border-color: #ccc; background: #fff0f0; }
+            .header h1 { background: none; -webkit-text-fill-color: #1a1a1a; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>12-Week Cardio + Strength Training Plan</h1>
+    <div class="header-stats">
+        <div class="header-stat">
+            <div class="label">Start Date</div>
+            <div class="value">Feb 9, 2026</div>
+        </div>
+        <div class="header-stat">
+            <div class="label">Current FTP</div>
+            <div class="value">242w</div>
+        </div>
+        <div class="header-stat">
+            <div class="label">Threshold Pace</div>
+            <div class="value">7:45/mi</div>
+        </div>
+        <div class="header-stat">
+            <div class="label">Threshold HR</div>
+            <div class="value">195 bpm</div>
+        </div>
+    </div>
+    <div class="schedule-note">Mon/Wed/Fri: Cardio &nbsp;·&nbsp; Tue/Thu: Strength + Core &nbsp;·&nbsp; Sat: Long Run &nbsp;·&nbsp; Sun: Rest</div>
+</div>
+
+<div class="zones-toggle">
+    <button onclick="document.querySelector('.zones-panel').classList.toggle('visible')">Show / Hide Training Zones</button>
+    <button onclick="toggleMasterPanel()">✏️ Edit All Workout URLs</button>
+</div>
+
+<div class="zones-panel">
+    <div class="zones-grid">
+        <div class="zone-group">
+            <h3>Cycling Power (FTP 242w)</h3>
+            <div class="zone-row"><span>Z1 Recovery</span><span>&lt;145w (60%)</span></div>
+            <div class="zone-row"><span>Z2 Endurance</span><span>145–181w (60–75%)</span></div>
+            <div class="zone-row"><span>Z3 Tempo</span><span>182–206w (75–85%)</span></div>
+            <div class="zone-row"><span>Z4 Threshold</span><span>207–230w (85–95%)</span></div>
+            <div class="zone-row"><span>Z5 VO2max</span><span>231–278w (95–115%)</span></div>
+        </div>
+        <div class="zone-group">
+            <h3>Running Pace (7:45 Threshold)</h3>
+            <div class="zone-row"><span>Z1 Recovery</span><span>10:00–9:30/mi</span></div>
+            <div class="zone-row"><span>Z2 Easy</span><span>9:30–8:45/mi</span></div>
+            <div class="zone-row"><span>Z3 Tempo</span><span>8:30–8:00/mi</span></div>
+            <div class="zone-row"><span>Z4 Threshold</span><span>7:45–7:30/mi</span></div>
+            <div class="zone-row"><span>Z5 VO2max</span><span>7:15–6:50/mi</span></div>
+        </div>
+        <div class="zone-group">
+            <h3>Heart Rate (195 Threshold)</h3>
+            <div class="zone-row"><span>Z1</span><span>&lt;137 bpm (70%)</span></div>
+            <div class="zone-row"><span>Z2</span><span>137–156 bpm (70–80%)</span></div>
+            <div class="zone-row"><span>Z3</span><span>156–175 bpm (80–90%)</span></div>
+            <div class="zone-row"><span>Z4</span><span>176–195 bpm (90–100%)</span></div>
+            <div class="zone-row"><span>Z5</span><span>&gt;195 bpm (100%+)</span></div>
+        </div>
+    </div>
+</div>
+
+<div id="url-master-panel" class="url-master-panel">
+    <h3>Workout URL Editor</h3>
+    <div class="panel-hint">Add or edit YouTube links for any strength day. Changes save to your browser automatically.</div>
+    <div id="master-panel-content"></div>
+    <div class="master-panel-actions">
+        <button class="btn-save" onclick="saveMasterPanel()">💾 Save All</button>
+        <button class="btn-cancel" onclick="toggleMasterPanel()">Close</button>
+        <button style="background:rgba(239,68,68,0.15);color:var(--strength);border:1px solid rgba(239,68,68,0.3);border-radius:6px;" onclick="if(confirm('Clear all custom URLs and revert to defaults?')){localStorage.removeItem('customLinks');showSaved('Reset to defaults');renderCalendar();buildMasterPanel();}">Reset All</button>
+    </div>
+</div>
+
+<div class="saved-indicator" id="saved-indicator">✓ Saved</div>
+
+<div id="calendar"></div>
+
+<div class="results-footer">
+    <h2>Expected Outcomes After 12 Weeks 🎉</h2>
+    <div class="results-grid">
+        <div class="result-card">
+            <div class="metric">FTP</div>
+            <div class="value">265–280w</div>
+            <div class="change">+23–38w (~10–16%)</div>
+        </div>
+        <div class="result-card">
+            <div class="metric">Threshold Pace</div>
+            <div class="value">7:15–7:25/mi</div>
+            <div class="change">~20–30 sec/mi faster</div>
+        </div>
+        <div class="result-card">
+            <div class="metric">Body Composition</div>
+            <div class="value">Leaner + Stronger</div>
+            <div class="change">Noticeable muscle gain</div>
+        </div>
+        <div class="result-card">
+            <div class="metric">Aerobic Endurance</div>
+            <div class="value">Major Gains</div>
+            <div class="change">Improved economy</div>
+        </div>
+    </div>
+</div>
+
+<script>
+const weeks = [
+// ============ PHASE 1: FOUNDATION ============
+{
+    num: 1, dates: "Feb 9–15", goal: "Build aerobic & strength base", phase: 1,
+    days: [
+        { type: "bike", title: "Bike Intervals", detail: "WU: 10min (5min Z1, 3min Z2, 2min build)\nMain: 6×(3min Z4 90%, 3min Z2)\nCD: 5min Z1", duration: "51 min" },
+        { type: "strength", title: "Lower Body + Core", detail: "Lower: CG EPIC I Day 1 -- BW & DB Lower Body (~35min)\nCore: Pamela Reif -- 10 Min Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["PR: 10min Abs", "https://www.youtube.com/watch?v=AnYl6Nk9QoY"]], duration: "47 min" },
+        { type: "run", title: "Run Intervals", detail: "WU: 10min (5min Z2, 3min build, 2min drills)\nMain: 6×(4min Z3 tempo, 2min Z1-Z2 rec)\nCD: 5min Z1", duration: "51 min" },
+        { type: "strength", title: "Upper Body + Core", detail: "Upper: CG EPIC I Day 2 -- BW & DB Upper Body (~35min)\nCore: MadFit -- 12 Min Intense Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["MF: 12min Abs", "https://www.youtube.com/watch?v=3p8EBPVZ2Iw"]], duration: "47 min" },
+        { type: "bike", title: "Bike Tempo", detail: "WU: 10min (5min Z1, 3min Z2, 2min build)\nMain: 3×(10min Z3 85%, 5min Z2)\nCD: 5min Z1", duration: "60 min" },
+        { type: "run", title: "Long Run", detail: "WU: 10min Z2\nMain: 35min progressive Z2\nCD: 5min Z1", duration: "50 min" },
+        { type: "rest", title: "REST", detail: "Full recovery day", duration: "" }
+    ]
+},
+{
+    num: 2, dates: "Feb 16–22", goal: "Continue base building", phase: 1,
+    days: [
+        { type: "bike", title: "Bike VO2max", detail: "WU: 10min (5min Z1, 3min Z2, 2min w/ 2×(20s Z5, 40s rec))\nMain: 8×(2min Z5 105%, 2min Z1 rec)\nCD: 5min Z1", duration: "47 min" },
+        { type: "strength", title: "Lower Body + Core", detail: "Lower: CG EPIC I Day 7 -- DB Lower Body (~35min)\nCore: MadFit -- 12 Min Lower Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["MF: Lower Abs", "https://www.youtube.com/watch?v=DHD1-2P94DI"]], duration: "47 min" },
+        { type: "run", title: "Run Threshold", detail: "WU: 10min (5min Z2, 3min build, 2min w/ 2×(20s Z4, 30s rec))\nMain: 4×(5min Z4 threshold, 2min Z1-Z2 rec)\nCD: 5min Z1", duration: "43 min" },
+        { type: "strength", title: "Upper Body + Core", detail: "Upper: CG EPIC I Day 8 -- DB Upper Body (~35min)\nCore: Pamela Reif -- 10 Min Sixpack Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["PR: Sixpack", "https://www.youtube.com/watch?v=uUKAYkQZXko"]], duration: "47 min" },
+        { type: "bike", title: "Bike Sweet Spot", detail: "WU: 10min (5min Z1, 3min Z2, 2min w/ 2×(30s Z4, 30s Z2))\nMain: 2×(15min Z3-Z4 88%, 5min Z2)\nCD: 5min Z1", duration: "55 min" },
+        { type: "run", title: "Long Run", detail: "WU: 10min Z2\nMain: 40min progressive Z2\nCD: 5min Z1", duration: "55 min" },
+        { type: "rest", title: "REST", detail: "Full recovery day", duration: "" }
+    ]
+},
+{
+    num: 3, dates: "Feb 23–Mar 1", goal: "Introduce threshold work", phase: 1,
+    days: [
+        { type: "bike", title: "Bike Over-Unders", detail: "WU: 10min (5min Z1, 3min Z2, 2min w/ 2×(25s Z5, 35s Z2))\nMain: 4×(3min Z4 95%, 2min Z5 105%, 3min Z2 rec)\nCD: 5min Z1", duration: "47 min" },
+        { type: "strength", title: "Lower Body + Core", detail: "Lower: CG EPIC I Day 13 -- DB Hamstrings & Glutes (~35min)\nCore: MadFit -- 15 Min Intense Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["MF: 15min Abs", "https://www.youtube.com/watch?v=2pLT-olgUJs"]], duration: "50 min" },
+        { type: "run", title: "Run Tempo + Speed", detail: "WU: 10min (5min Z2, 3min build, 2min drills)\nMain: 3×(7min Z3-Z4, 2min Z1-Z2) + 4×(1min Z5, 1min Z1-Z2)\nCD: 5min Z1", duration: "50 min" },
+        { type: "strength", title: "Upper Body + Core", detail: "Upper: CG EPIC I Day 12 -- DB Shoulders (~35min)\nCore: Pamela Reif -- 10 Min Beginner Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["PR: Beg Abs", "https://www.youtube.com/watch?v=7TLk7pscICk"]], duration: "47 min" },
+        { type: "bike", title: "Bike Tempo", detail: "WU: 12min (5min Z1, 5min Z2, 2min build)\nMain: 2×(18min Z3 85%, 6min Z2)\nCD: 5min Z1", duration: "65 min" },
+        { type: "run", title: "Long Run", detail: "WU: 10min Z2\nMain: 45min progressive Z2 (3×15min segments)\nCD: 5min Z1", duration: "60 min" },
+        { type: "rest", title: "REST", detail: "Full recovery day", duration: "" }
+    ]
+},
+{
+    num: 4, dates: "Mar 2–8", goal: "Recovery & adaptation", phase: 1, recovery: true,
+    days: [
+        { type: "bike", title: "Bike Easy", detail: "WU: 10min Z1-Z2\nMain: 4×(5min Z3, 3min Z2)\nCD: 5min Z1", duration: "47 min" },
+        { type: "strength", title: "Low Impact + Core", detail: "Lower: CG EPIC I Day 3 -- BW Abs, Core & Balance (~30min)\nCore: MadFit -- 12 Min Standing Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["MF: Standing Abs", "https://www.youtube.com/watch?v=SyEe_AqDRq0"]], duration: "42 min" },
+        { type: "run", title: "Run Easy", detail: "WU: 10min Z2\nMain: 25min Z2 + 4×20s strides\nCD: 5min Z1", duration: "40 min" },
+        { type: "strength", title: "Stretch & Core", detail: "Upper: CG Stretch & Yoga Flow (~30min)\nCore: Pamela Reif -- 10 Min Feel Good Ab Workout", links: [["CG: Yoga", "https://www.youtube.com/watch?v=tYTv6WLlDAQ"], ["PR: Feel Good Abs", "https://www.youtube.com/watch?v=7Fzqhrzq6QI"]], duration: "40 min" },
+        { type: "bike", title: "Bike Easy", detail: "WU: 10min Z1-Z2\nMain: 30min Z2 fun ride\nCD: 5min Z1", duration: "45 min" },
+        { type: "run", title: "Long Run", detail: "WU: 10min Z2\nMain: 35min Z2 (conversational)\nCD: 5min Z1", duration: "50 min" },
+        { type: "rest", title: "REST", detail: "Full recovery day", duration: "" }
+    ]
+},
+// ============ PHASE 2: STRUCTURED BUILD ============
+{
+    num: 5, dates: "Mar 9–15", goal: "Build intensity & strength", phase: 2,
+    days: [
+        { type: "bike", title: "Bike Threshold", detail: "WU: 14min (5min Z1, 5min Z2, 4min of 4×(30s Z5, 30s rec))\nMain: 4×(8min Z4 92%, 4min Z2)\nCD: 5min Z1", duration: "65 min" },
+        { type: "strength", title: "Lower Body + Core", detail: "Lower: CG EPIC I Day 17 -- DB & BW Lunges (~40min)\nCore: MadFit -- 15 Min Ab Workout No Repeat", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["MF: No Repeat", "https://www.youtube.com/watch?v=1919eTCoESo"]], duration: "55 min" },
+        { type: "run", title: "Run Threshold", detail: "WU: 10min (5min Z2, 3min build, 2min drills/pickups)\nMain: 3×(10min Z4 threshold, 3min Z1-Z2 rec)\nCD: 5min Z1", duration: "54 min" },
+        { type: "strength", title: "Upper Body + Core", detail: "Upper: CG EPIC I Day 16 -- DB Back & Biceps (~40min)\nCore: Pamela Reif -- 10 Min Brutal Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["PR: Brutal Abs", "https://www.youtube.com/watch?v=dGCbJAubkAw"]], duration: "50 min" },
+        { type: "bike", title: "Sweet Spot + Sprints", detail: "WU: 12min (5min Z1, 5min Z2, 2min build)\nMain: 2×(15min Z3-Z4 88%, 5min Z2) + 5×(20s sprint >120%, 2min rec)\nCD: 5min Z1", duration: "69 min" },
+        { type: "run", title: "Long Run", detail: "WU: 10min Z2\nMain: 50min progressive Z2\nCD: 5min Z1", duration: "65 min" },
+        { type: "rest", title: "REST", detail: "Full recovery day", duration: "" }
+    ]
+},
+{
+    num: 6, dates: "Mar 16–22", goal: "Build volume & intensity", phase: 2,
+    days: [
+        { type: "bike", title: "Bike VO2max Ladder", detail: "WU: 16min (5min Z1, 5min Z2, 6min of 3×(1min Z4, 1min rec))\nMain: 2-3-4-4-3-2min Z5 105-110% w/ 2min rec\nCD: 5min Z1", duration: "49 min" },
+        { type: "strength", title: "Lower Body + Core", detail: "Lower: CG EPIC I Day 21 -- DB Lower Body (~40min)\nCore: MadFit -- 15 Min Ab Burner", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["MF: Ab Burner", "https://www.youtube.com/watch?v=2jwcP958LY4"]], duration: "55 min" },
+        { type: "run", title: "Run Mixed Intervals", detail: "WU: 10min (5min Z2, 3min build, 2min drills)\nMain: 2×(10min Z4, 3min Z1-Z2 rec) + 6×(1min Z5, 1min Z1-Z2 rec)\nCD: 5min Z1", duration: "53 min" },
+        { type: "strength", title: "Upper Body + Core", detail: "Upper: CG EPIC I Day 18 -- DB Chest & Tricep (~40min)\nCore: Pamela Reif -- 10 Min Oblique Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["PR: Obliques", "https://www.youtube.com/watch?v=EENHZKVs5xk"]], duration: "50 min" },
+        { type: "bike", title: "Bike Tempo Build", detail: "WU: 10min (5min Z1, 3min Z2, 2min build)\nMain: 40min progressive Z2→Z3→Z4\nCD: 5min Z1", duration: "55 min" },
+        { type: "run", title: "Long Run", detail: "WU: 10min Z2\nMain: 55min progressive Z2 (3×18min segments)\nCD: 5min Z1", duration: "70 min" },
+        { type: "rest", title: "REST", detail: "Full recovery day", duration: "" }
+    ]
+},
+{
+    num: 7, dates: "Mar 23–29", goal: "Peak build phase volume", phase: 2,
+    days: [
+        { type: "bike", title: "Threshold + VO2max", detail: "WU: 14min (5min Z1, 5min Z2, 4min of 4×(30s Z4, 30s Z2))\nMain: 2×(12min Z4 92%, 5min Z2) + 5×(2min Z5 110%, 2min rec)\nCD: 5min Z1", duration: "73 min" },
+        { type: "strength", title: "Lower Body + Core", detail: "Lower: CG EPIC I Day 28 -- DB Posterior Chain (~40min)\nCore: MadFit -- 15 Min Core Killer", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["MF: Core Killer", "https://www.youtube.com/watch?v=b7Quh6UzbC8"]], duration: "55 min" },
+        { type: "run", title: "Run Cruise Intervals", detail: "WU: 10min (5min Z2, 3min build, 2min drills/pickups)\nMain: 5×(6min Z4, 90s Z1-Z2 rec)\nCD: 5min Z1", duration: "53 min" },
+        { type: "strength", title: "Upper Body + Core", detail: "Upper: CG EPIC I Day 22 -- DB Shoulders & Core (~40min)\nCore: Pamela Reif -- 10 Min Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["PR: 10min Abs", "https://www.youtube.com/watch?v=AnYl6Nk9QoY"]], duration: "50 min" },
+        { type: "bike", title: "Bike Sweet Spot", detail: "WU: 10min standard\nMain: 3×(15min Z3-Z4 88%, 5min Z2)\nCD: 5min Z1", duration: "75 min" },
+        { type: "run", title: "Long Run", detail: "WU: 10min Z2\nMain: 60min progressive Z2\nCD: 5min Z1", duration: "75 min" },
+        { type: "rest", title: "REST", detail: "Full recovery day", duration: "" }
+    ]
+},
+{
+    num: 8, dates: "Mar 30–Apr 5", goal: "Recovery before peak phase", phase: 2, recovery: true,
+    days: [
+        { type: "bike", title: "Bike Easy", detail: "WU: 10min Z1-Z2\nMain: 30min Z2 + 4×1min Z3 pickups\nCD: 5min Z1", duration: "45 min" },
+        { type: "strength", title: "Low Impact + Core", detail: "Lower: CG EPIC I Day 23 -- DB & BW Glutes & Upper Abs (~30min, easy pace)\nCore: MadFit -- 12 Min Gentle Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["MF: Gentle Abs", "https://www.youtube.com/watch?v=yC868PCRJq8"]], duration: "42 min" },
+        { type: "run", title: "Run Easy", detail: "WU: 10min Z2\nMain: 25min Z2 + 4×20s strides\nCD: 5min Z1", duration: "40 min" },
+        { type: "strength", title: "Stretch & Core", detail: "Upper: CG Recovery Yoga (~30min)\nCore: Pamela Reif -- 10 Min Feel Good Ab Workout", links: [["CG: Yoga", "https://www.youtube.com/watch?v=tYTv6WLlDAQ"], ["PR: Feel Good Abs", "https://www.youtube.com/watch?v=7Fzqhrzq6QI"]], duration: "40 min" },
+        { type: "bike", title: "Bike Easy", detail: "WU: 10min Z1-Z2\nMain: 30min Z2 fun ride\nCD: 5min Z1", duration: "45 min" },
+        { type: "run", title: "Long Run", detail: "WU: 10min Z2\nMain: 45min Z2 (conversational, relaxed)\nCD: 5min Z1", duration: "60 min" },
+        { type: "rest", title: "REST", detail: "Full recovery day", duration: "" }
+    ]
+},
+// ============ PHASE 3: PEAK & SHARPEN ============
+{
+    num: 9, dates: "Apr 6–12", goal: "Peak fitness development", phase: 3,
+    days: [
+        { type: "bike", title: "Bike FTP Intervals", detail: "WU: 10min progressive w/ openers\nMain: 3×(12min Z4 93-95%, 5min Z2)\nCD: 5min Z1", duration: "66 min" },
+        { type: "strength", title: "Lower Body + Core", detail: "Lower: CG EPIC I Day 33 -- DB Lower Body & Biceps (~40min)\nCore: MadFit -- 15 Min Ab Shred", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["MF: Ab Shred", "https://www.youtube.com/watch?v=aU9wpoZnZHc"]], duration: "55 min" },
+        { type: "run", title: "Threshold Cruise", detail: "WU: 10min (5min Z2, 3min build, 2min drills)\nMain: 4×(8min Z4, 2min Z1-Z2 rec)\nCD: 5min Z1", duration: "55 min" },
+        { type: "strength", title: "Upper Body + Core", detail: "Upper: CG EPIC I Day 36 -- DB Back & Biceps (~40min)\nCore: Pamela Reif -- 10 Min Brutal Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["PR: Brutal Abs", "https://www.youtube.com/watch?v=dGCbJAubkAw"]], duration: "50 min" },
+        { type: "bike", title: "Sweet Spot + Attacks", detail: "WU: 10min standard\nMain: 2×(18min Z3-Z4 88% w/ 6×(15s sprint, 2:45 Z3-Z4), 6min Z2)\nCD: 5min Z1", duration: "63 min" },
+        { type: "run", title: "Long Run", detail: "WU: 10min Z2\nMain: 65min progressive Z2\nCD: 5min Z1", duration: "80 min" },
+        { type: "rest", title: "REST", detail: "Full recovery day", duration: "" }
+    ]
+},
+{
+    num: 10, dates: "Apr 13–19", goal: "High intensity training", phase: 3,
+    days: [
+        { type: "bike", title: "VO2max + Threshold", detail: "WU: 10min progressive w/ openers\nMain: 5×(4min Z5 108%, 4min Z2) + 1×(10min Z4 94%)\nCD: 5min Z1", duration: "65 min" },
+        { type: "strength", title: "Lower Body + Core", detail: "Lower: CG EPIC I Day 37 -- DB & BW Bulgarian Lunges (~40min)\nCore: MadFit -- 15 Min Killer Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["MF: Killer Abs", "https://www.youtube.com/watch?v=DHxcPgFSJSg"]], duration: "55 min" },
+        { type: "run", title: "Run Mixed Intervals", detail: "WU: 10min (5min Z2, 3min build, 2min drills)\nMain: 3×(8min Z4, 2min Z1-Z2) + 6×(1min Z5, 1min Z1-Z2)\nCD: 5min Z1", duration: "57 min" },
+        { type: "strength", title: "Upper Body + Core", detail: "Upper: CG EPIC I Day 32 -- Shoulders & Obliques (~40min)\nCore: Pamela Reif -- 10 Min Oblique Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["PR: Obliques", "https://www.youtube.com/watch?v=EENHZKVs5xk"]], duration: "50 min" },
+        { type: "bike", title: "Bike Tempo", detail: "WU: 10min standard\nMain: 3×(15min Z3 85%, 5min Z2)\nCD: 5min Z1", duration: "75 min" },
+        { type: "run", title: "Long Run", detail: "WU: 10min Z2\nMain: 70min progressive Z2\nCD: 5min Z1", duration: "85 min" },
+        { type: "rest", title: "REST", detail: "Full recovery day", duration: "" }
+    ]
+},
+{
+    num: 11, dates: "Apr 20–26", goal: "Peak fitness week", phase: 3,
+    days: [
+        { type: "bike", title: "Race Simulation", detail: "WU: 10min progressive\nMain: 50min Z2→Z3→Z4 progressive (15/20/15min)\nCD: 5min Z1", duration: "65 min" },
+        { type: "strength", title: "Lower Body + Core", detail: "Lower: CG EPIC I Day 42 -- DB Glutes & Hamstrings (~40min)\nCore: MadFit -- 15 Min Final Ab Burner", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["MF: Final Burner", "https://www.youtube.com/watch?v=QpqB-x2A2FE"]], duration: "55 min" },
+        { type: "run", title: "Tempo + Speed", detail: "WU: 10min (5min Z2, 3min build, 2min drills)\nMain: 30min continuous Z3-Z4 tempo + 5×(1min Z5, 1min Z1-Z2)\nCD: 5min Z1", duration: "55 min" },
+        { type: "strength", title: "Upper Body + Core", detail: "Upper: CG EPIC I Day 43 -- DB & BW Upper Body (~40min)\nCore: Pamela Reif -- 10 Min Ab Workout", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"], ["PR: 10min Abs", "https://www.youtube.com/watch?v=AnYl6Nk9QoY"]], duration: "50 min" },
+        { type: "bike", title: "Bike Sweet Spot", detail: "WU: 10min progressive\nMain: 2×(20min Z3-Z4 88%, 6min Z2)\nCD: 5min Z1", duration: "67 min" },
+        { type: "run", title: "🏆 LONGEST RUN", detail: "WU: 10min Z2\nMain: 75min progressive Z2\nCD: 5min Z1", duration: "90 min" },
+        { type: "rest", title: "REST", detail: "Full recovery day", duration: "" }
+    ]
+},
+{
+    num: 12, dates: "Apr 27–May 3", goal: "Taper & celebrate your gains!", phase: 3, celebration: true,
+    days: [
+        { type: "bike", title: "Bike Moderate", detail: "WU: 10min easy\nMain: 4×(5min Z3-Z4, 3min Z2)\nCD: 5min Z1", duration: "47 min" },
+        { type: "strength", title: "Lower Body + Core", detail: "Lower: CG -- Any favorite lower body from EPIC I (~30min)\nCore: Any favorite ab workout (10-15min)", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"]], duration: "45 min" },
+        { type: "run", title: "Run Moderate", detail: "WU: 10min Z2\nMain: 30min Z2-Z3 comfortable\nCD: 5min Z1", duration: "45 min" },
+        { type: "strength", title: "Upper Body + Core", detail: "Upper: CG -- Any favorite upper body from EPIC I (~30min)\nCore: Any favorite ab workout (10-15min)", links: [["EPIC I Playlist", "https://www.youtube.com/playlist?list=PLhu1QCKrfgPW2IUF9e4W9VoAHEYHS9q4q"]], duration: "45 min" },
+        { type: "bike", title: "Bike Easy", detail: "WU: 10min Z1-Z2\nMain: 25min Z2 fun ride\nCD: 5min Z1", duration: "40 min" },
+        { type: "run", title: "Long Run", detail: "WU: 10min Z2\nMain: 45min Z2 (enjoy the run!)\nCD: 5min Z1", duration: "60 min" },
+        { type: "rest", title: "🎉 CELEBRATE!", detail: "You did it!", duration: "" }
+    ]
+}
+];
+
+const dayNames = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
+
+// ========== localStorage helpers ==========
+const STORAGE_KEY = 'customLinks';
+
+function loadCustomLinks() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+    } catch(e) { return {}; }
+}
+
+function saveCustomLinks(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function getLinksForDay(weekNum, dayIndex) {
+    const custom = loadCustomLinks();
+    const key = `W${weekNum}-D${dayIndex}`;
+    if (custom[key]) return custom[key];
+    const day = weeks.find(w => w.num === weekNum)?.days[dayIndex];
+    return day?.links || [];
+}
+
+function setLinksForDay(weekNum, dayIndex, links) {
+    const custom = loadCustomLinks();
+    const key = `W${weekNum}-D${dayIndex}`;
+    custom[key] = links;
+    saveCustomLinks(custom);
+}
+
+function showSaved(msg) {
+    const el = document.getElementById('saved-indicator');
+    el.textContent = '\u2713 ' + (msg || 'Saved');
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+// ========== Date generation ==========
+function getWeekDates(weekNum) {
+    const start = new Date(2026, 1, 9);
+    start.setDate(start.getDate() + (weekNum - 1) * 7);
+    const dates = [];
+    for (let i = 0; i < 7; i++) {
+        const d = new Date(start);
+        d.setDate(d.getDate() + i);
+        dates.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+    }
+    return dates;
+}
+
+// ========== Inline popover editor ==========
+let activePopover = null;
+
+function closeAllPopovers() {
+    document.querySelectorAll('.link-editor-popover.visible').forEach(p => p.classList.remove('visible'));
+    activePopover = null;
+}
+
+function openInlineEditor(weekNum, dayIndex, btnEl) {
+    closeAllPopovers();
+    const card = btnEl.closest('.day-card');
+    let popover = card.querySelector('.link-editor-popover');
+    if (!popover) {
+        popover = document.createElement('div');
+        popover.className = 'link-editor-popover';
+        card.appendChild(popover);
+    }
+    const links = getLinksForDay(weekNum, dayIndex);
+    renderPopoverContent(popover, weekNum, dayIndex, links);
+    popover.classList.add('visible');
+    // Position: below the button
+    popover.style.top = (btnEl.offsetTop + btnEl.offsetHeight + 4) + 'px';
+    popover.style.left = '0px';
+    activePopover = popover;
+}
+
+function renderPopoverContent(popover, weekNum, dayIndex, links) {
+    let html = '<h4>Edit Links</h4>';
+    html += '<div class="popover-links">';
+    (links.length ? links : [['', '']]).forEach((link, i) => {
+        html += `<div class="link-entry">
+            <input type="text" value="${escHtml(link[0] || '')}" placeholder="Label" data-field="label" data-idx="${i}">
+            <input type="text" value="${escHtml(link[1] || '')}" placeholder="https://..." data-field="url" data-idx="${i}">
+            <button class="link-remove-btn" onclick="this.closest('.link-entry').remove()" title="Remove">&times;</button>
+        </div>`;
+    });
+    html += '</div>';
+    html += `<div class="link-editor-actions">
+        <button class="btn-add" onclick="addPopoverRow(this)">+ Add</button>
+        <button class="btn-save" onclick="savePopover(${weekNum}, ${dayIndex}, this)">Save</button>
+        <button class="btn-cancel" onclick="closeAllPopovers()">Cancel</button>
+    </div>`;
+    popover.innerHTML = html;
+}
+
+function addPopoverRow(btn) {
+    const container = btn.closest('.link-editor-popover').querySelector('.popover-links');
+    const idx = container.children.length;
+    const div = document.createElement('div');
+    div.className = 'link-entry';
+    div.innerHTML = `
+        <input type="text" value="" placeholder="Label" data-field="label" data-idx="${idx}">
+        <input type="text" value="" placeholder="https://..." data-field="url" data-idx="${idx}">
+        <button class="link-remove-btn" onclick="this.closest('.link-entry').remove()" title="Remove">&times;</button>`;
+    container.appendChild(div);
+}
+
+function savePopover(weekNum, dayIndex, btn) {
+    const popover = btn.closest('.link-editor-popover');
+    const entries = popover.querySelectorAll('.link-entry');
+    const links = [];
+    entries.forEach(entry => {
+        const label = entry.querySelector('[data-field="label"]').value.trim();
+        const url = entry.querySelector('[data-field="url"]').value.trim();
+        if (label || url) links.push([label || 'Link', url]);
+    });
+    setLinksForDay(weekNum, dayIndex, links);
+    closeAllPopovers();
+    renderCalendar();
+    showSaved();
+}
+
+function escHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// ========== Main calendar render ==========
+function renderCalendar() {
+    const container = document.getElementById('calendar');
+    let html = '';
+    let currentPhase = 0;
+
+    weeks.forEach(week => {
+        if (week.phase !== currentPhase) {
+            currentPhase = week.phase;
+            const phaseNames = { 1: "Phase 1: Foundation", 2: "Phase 2: Structured Build", 3: "Phase 3: Peak & Sharpen" };
+            const phaseSubs = { 1: "Weeks 1\u20134 \u00b7 Master form, build base", 2: "Weeks 5\u20138 \u00b7 Increase intensity & volume", 3: "Weeks 9\u201312 \u00b7 Peak fitness, taper, celebrate" };
+            html += `<div class="phase-banner phase${currentPhase}">${phaseNames[currentPhase]}<div class="phase-subtitle">${phaseSubs[currentPhase]}</div></div>`;
+        }
+
+        const dates = getWeekDates(week.num);
+        const headerClass = week.recovery ? 'recovery' : week.celebration ? 'celebration' : '';
+        const weekLabel = week.recovery ? `Week ${week.num} \u2014 Recovery` : week.celebration ? `Week ${week.num} \u2014 Celebration` : `Week ${week.num}`;
+
+        html += `<div class="week-container"><div class="week-header ${headerClass}"><div class="week-title">${weekLabel}</div><div class="week-meta"><div class="week-dates">${week.dates}</div><div class="week-goal">${week.goal}</div></div></div><div class="days-grid">`;
+
+        week.days.forEach((day, i) => {
+            const detailLines = day.detail.split('\n').map(line => {
+                if (line.startsWith('WU:') || line.startsWith('CD:')) return `<span class="warmup">${line}</span>`;
+                if (line.startsWith('Main:')) return `<span class="main">${line}</span>`;
+                return `<span>${line}</span>`;
+            }).join('<br>');
+
+            // Get links (custom overrides or defaults)
+            const links = getLinksForDay(week.num, i);
+
+            let linksHtml = '';
+            if (links && links.length) {
+                linksHtml = '<div class="video-links">' + links.map(([label, url]) => {
+                    if (url && url.startsWith('http')) {
+                        return `<a href="${escHtml(url)}" target="_blank" rel="noopener" class="video-link">${escHtml(label)}</a>`;
+                    }
+                    return url ? `<span class="video-link-text">${escHtml(label)}: ${escHtml(url)}</span>` : `<span class="video-link-text">${escHtml(label)}</span>`;
+                }).join('') + '</div>';
+            }
+
+            // Edit button for strength days
+            let editBtn = '';
+            if (day.type === 'strength') {
+                editBtn = `<button class="edit-links-btn" onclick="openInlineEditor(${week.num}, ${i}, this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11.5 1.5l3 3-9 9H2.5v-3l9-9z"/></svg> Edit URLs</button>`;
+            }
+
+            html += `<div class="day-card ${day.type}"><div class="day-top"><span class="day-name">${dayNames[i]}</span><span class="day-date">${dates[i]}</span></div><div class="workout-title">${day.title}</div><div class="workout-detail">${detailLines}</div>${linksHtml}${editBtn}${day.duration ? `<div class="duration">${day.duration}</div>` : ''}</div>`;
+        });
+
+        html += '</div></div>';
+    });
+
+    container.innerHTML = html;
+}
+
+// ========== Master panel ==========
+function toggleMasterPanel() {
+    const panel = document.getElementById('url-master-panel');
+    const isVisible = panel.classList.contains('visible');
+    panel.classList.toggle('visible');
+    if (!isVisible) buildMasterPanel();
+}
+
+function buildMasterPanel() {
+    const container = document.getElementById('master-panel-content');
+    let html = '';
+
+    weeks.forEach(week => {
+        const phaseTag = `<span class="phase-tag p${week.phase}">Phase ${week.phase}</span>`;
+        const recTag = week.recovery ? ' <span style="color:var(--rest);font-size:0.65rem">(Recovery)</span>' : '';
+        const celTag = week.celebration ? ' <span style="color:var(--celebration-accent);font-size:0.65rem">(Celebration)</span>' : '';
+
+        html += `<div class="master-week-group"><div class="master-week-label">Week ${week.num} ${phaseTag}${recTag}${celTag} <span style="font-weight:400;font-size:0.7rem;color:var(--text-muted)">${week.dates}</span></div>`;
+
+        week.days.forEach((day, i) => {
+            if (day.type !== 'strength') return;
+            const links = getLinksForDay(week.num, i);
+            const dayLabel = dayNames[i];
+            const shortDetail = day.detail.split('\n').map(l => l.substring(0, 50)).join(' · ');
+
+            html += `<div class="master-day-row" data-week="${week.num}" data-day="${i}">
+                <div class="master-day-info"><strong>${dayLabel}: ${day.title}</strong>${shortDetail}</div>
+                <div class="master-links-list" id="ml-${week.num}-${i}">`;
+
+            (links.length ? links : [['', '']]).forEach((link, li) => {
+                html += `<div class="master-link-row">
+                    <input type="text" value="${escHtml(link[0] || '')}" placeholder="Label" data-field="label">
+                    <input type="text" value="${escHtml(link[1] || '')}" placeholder="https://youtube.com/..." data-field="url">
+                    <button class="link-remove-btn" onclick="this.closest('.master-link-row').remove()" title="Remove">&times;</button>
+                </div>`;
+            });
+
+            html += `<button class="master-add-btn" onclick="addMasterRow(${week.num}, ${i})">+ Add link</button></div></div>`;
+        });
+
+        html += '</div>';
+    });
+
+    container.innerHTML = html;
+}
+
+function addMasterRow(weekNum, dayIndex) {
+    const list = document.getElementById(`ml-${weekNum}-${dayIndex}`);
+    const addBtn = list.querySelector('.master-add-btn');
+    const div = document.createElement('div');
+    div.className = 'master-link-row';
+    div.innerHTML = `
+        <input type="text" value="" placeholder="Label" data-field="label">
+        <input type="text" value="" placeholder="https://youtube.com/..." data-field="url">
+        <button class="link-remove-btn" onclick="this.closest('.master-link-row').remove()" title="Remove">&times;</button>`;
+    list.insertBefore(div, addBtn);
+}
+
+function saveMasterPanel() {
+    const rows = document.querySelectorAll('.master-day-row');
+    rows.forEach(row => {
+        const weekNum = parseInt(row.dataset.week);
+        const dayIndex = parseInt(row.dataset.day);
+        const linkRows = row.querySelectorAll('.master-link-row');
+        const links = [];
+        linkRows.forEach(lr => {
+            const label = lr.querySelector('[data-field="label"]').value.trim();
+            const url = lr.querySelector('[data-field="url"]').value.trim();
+            if (label || url) links.push([label || 'Link', url]);
+        });
+        setLinksForDay(weekNum, dayIndex, links);
+    });
+    renderCalendar();
+    showSaved('All URLs saved');
+}
+
+// Close popovers when clicking outside
+document.addEventListener('click', function(e) {
+    if (activePopover && !e.target.closest('.link-editor-popover') && !e.target.closest('.edit-links-btn')) {
+        closeAllPopovers();
+    }
+});
+
+// ========== Init ==========
+renderCalendar();
+</script>
+
+</body>
+</html>
