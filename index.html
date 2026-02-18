@@ -1185,7 +1185,7 @@ function renderCalendar() {
         const headerClass = week.recovery ? 'recovery' : week.celebration ? 'celebration' : '';
         const weekLabel = week.recovery ? `Week ${week.num} \u2014 Recovery` : week.celebration ? `Week ${week.num} \u2014 Celebration` : `Week ${week.num}`;
 
-        html += `<div class="week-container"><div class="week-header ${headerClass}"><div class="week-title">${weekLabel}</div><div class="week-meta"><div class="week-dates">${week.dates}</div><div class="week-goal">${week.goal}</div></div></div><div class="days-grid">`;
+        html += `<div class="week-container" data-week="${week.num}"><div class="week-header ${headerClass}"><div class="week-title">${weekLabel}</div><div class="week-meta"><div class="week-dates">${week.dates}</div><div class="week-goal">${week.goal}</div></div></div><div class="days-grid">`;
 
         week.days.forEach((day, i) => {
             const detailLines = day.detail.split('\n').map(line => {
@@ -1307,6 +1307,28 @@ document.addEventListener('click', function(e) {
 
 // ========== Init ==========
 renderCalendar();
+
+// Scroll to current week
+(function scrollToCurrentWeek() {
+    const programStart = new Date(2026, 1, 9); // Feb 9, 2026
+    const today = new Date();
+    const diffDays = Math.floor((today - programStart) / (1000 * 60 * 60 * 24));
+    const currentWeek = Math.floor(diffDays / 7) + 1;
+    const targetWeek = Math.max(1, Math.min(12, currentWeek));
+    if (diffDays >= 0 && currentWeek <= 12) {
+        const el = document.querySelector(`[data-week="${targetWeek}"]`);
+        if (el) {
+            setTimeout(() => {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Brief highlight
+                el.style.outline = '2px solid var(--accent)';
+                el.style.outlineOffset = '4px';
+                el.style.transition = 'outline-color 2s';
+                setTimeout(() => { el.style.outlineColor = 'transparent'; }, 2500);
+            }, 100);
+        }
+    }
+})();
 </script>
 
 </body>
